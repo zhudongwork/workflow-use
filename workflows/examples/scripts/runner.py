@@ -1,10 +1,14 @@
 import asyncio
 
+from browser_use.llm import ChatBrowserUse
+
 from workflow_use.workflow.service import Workflow
+
+llm = ChatBrowserUse(model='bu-latest')
 
 
 async def main():
-	workflow = Workflow.load_from_file('examples/example.workflow.json')
+	workflow = Workflow.load_from_file('examples/example.workflow.json', llm)
 	print(workflow)
 
 	first_name = 'John'
